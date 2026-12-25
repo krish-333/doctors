@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Sample Care Clinic &amp; Diagnostics (demo)</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;700&family=Noto+Sans+Devanagari:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#17212b;--mute:#4a5866;--line:#dde3ea;--brand:#14528c;--soft:#f6f8fa;color-scheme:light}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+body{font:17px/1.65 "Noto Sans","Noto Sans Devanagari",system-ui,sans-serif;background:#fff;color:var(--ink)}
+.w{max-width:760px;margin:auto;padding:0 20px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-top:16px;padding-bottom:6px}
+header strong{font-size:1.15rem;color:var(--brand)}
+button,input,select{font:inherit;color:inherit}
+.lang{display:flex;gap:6px}
+.lang button{background:#fff;border:1px solid var(--line);border-radius:6px;min-height:44px;padding:0 14px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.nav{display:flex;flex-wrap:wrap;column-gap:22px;border-bottom:1px solid var(--line)}
+.nav a{color:var(--ink);text-decoration:none;padding:10px 0;font-weight:500}
+h1{font-size:clamp(1.8rem,6vw,2.6rem);line-height:1.25;margin:40px 0 10px}
+h2{font-size:1.4rem;margin:48px 0 12px}
+p,small{color:var(--mute)}
+a{color:var(--brand)}
+.btn,form button{display:inline-block;background:var(--brand);color:#fff;border:0;border-radius:6px;padding:12px 22px;font-weight:700;text-decoration:none;cursor:pointer}
+.btn{margin-top:18px}.alt{display:inline-block;margin:18px 0 0 18px;padding:10px 0}
+input[type=search],form input,form select{width:100%;min-height:48px;padding:10px 12px;background:#fff;border:1px solid #8795a3;border-radius:6px}
+:focus-visible{outline:3px solid #e89a00;outline-offset:2px}
+.row{display:flex;gap:14px;align-items:center;min-height:52px;border-bottom:1px solid var(--line)}
+.row span{flex:1}.row b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.row input{width:22px;height:22px;accent-color:var(--brand)}
+#total{position:sticky;bottom:0;display:flex;justify-content:space-between;gap:12px;background:var(--soft);border:1px solid var(--line);padding:14px 16px;font-weight:700}
+.doc{border:1px solid var(--line);border-radius:6px;padding:14px 16px;margin-bottom:12px}
+form{display:grid;gap:16px;background:var(--soft);border:1px solid var(--line);border-radius:8px;padding:20px}
+form label{display:grid;gap:4px;font-weight:500}
+form .chk{display:flex;align-items:center;gap:12px}
+form .chk input{width:22px;min-height:22px}
+ul{padding-left:22px}li{margin-bottom:6px}
+details{border-bottom:1px solid var(--line);padding:12px 0}summary{cursor:pointer;font-weight:500}
+footer{margin-top:56px;border-top:1px solid var(--line);background:var(--soft);padding:24px 0}
+</style>
+</head>
+<body>
+<div class="w">
+<header><strong>Sample Care Clinic &amp; Diagnostics</strong>
+<div class="lang"><button data-l="0">English</button><button data-l="1">मराठी</button><button data-l="2">हिन्दी</button></div></header>
+<nav class="nav"><a href="#book" data-t="book"></a><a href="#services" data-t="serv"></a><a href="#rates" data-t="tests"></a><a href="#doctors" data-t="docs"></a><a href="#visit" data-t="visit"></a></nav>
+<h1 data-t="h"></h1><p data-t="s"></p><a class="btn" href="#book" data-t="book"></a><a class="alt" href="#rates" data-t="see"></a>
+<h2 id="services" data-t="serv"></h2><ul id="sl"></ul>
+<h2 data-t="fees"></h2><div id="fees"></div>
+<h2 id="rates" data-t="tests"></h2><input type="search" id="q"><p><small data-t="tick"></small></p><div id="tests"></div>
+<p id="none" hidden data-t="none"></p>
+<div id="total" aria-live="polite"><span data-t="tot"></span><span id="sum">₹0</span></div>
+<h2 id="doctors" data-t="docs"></h2>
+<div class="doc"><strong>Dr. A. Sample</strong><br>MBBS, MD (Medicine)<br><small>Reg. No. DEMO-0001</small></div>
+<div class="doc"><strong>Dr. B. Sample</strong><br>MBBS, DCH (Paediatrics)<br><small>Reg. No. DEMO-0002</small></div>
+<h2 id="book" data-t="book"></h2>
+<form id="f">
+<label><span data-t="name"></span><input name="n" required autocomplete="name"></label>
+<label><span data-t="phone"></span><input name="p" type="tel" required pattern="[0-9]{10}" maxlength="10" inputmode="numeric"></label>
+<label><span data-t="with"></span><select name="w" id="w"></select></label>
+<label><span data-t="date"></span><input name="d" type="date" required></label>
+<label><span data-t="time"></span><select name="t"><option>09:00–11:00</option><option>11:00–13:00</option><option>17:00–19:00</option><option>19:00–21:00</option></select></label>
+<label class="chk"><input type="checkbox" name="h"><span data-t="home"></span></label>
+<button data-t="send"></button><small data-t="demo"></small>
+</form>
+<h2 data-t="rights"></h2><ul id="rl"></ul>
+<h2 data-t="faq"></h2><div id="ql"></div>
+<h2 id="visit" data-t="visit"></h2><p data-t="addr"></p><p data-t="hours"></p>
+<a class="btn" href="https://www.google.com/maps/search/?api=1&query=clinic+near+me" target="_blank" rel="noopener" data-t="map"></a>
+<p><small data-t="note"></small></p>
+</div>
+<footer><div class="w">Demo website by <strong>Varai Technologies</strong><br>Safe, secure websites that work on every device.<br>
+<a href="https://wa.me/918291945264">WhatsApp 8291945264</a><br><a href="mailto:krish@varaitech.in">krish@varaitech.in</a><br><a href="https://www.varaitech.in">www.varaitech.in</a></div></footer>
+<script>
+const T={
+h:["Know the charges before you visit","भेट देण्यापूर्वी शुल्क जाणून घ्या","आने से पहले शुल्क जानें"],
+s:["Consultation fees and test-wise rates, in one place.","सल्ला शुल्क आणि तपासणीनुसार दर, एकाच ठिकाणी.","परामर्श शुल्क और जाँच के अनुसार दरें, एक ही जगह."],
+see:["See test rates","तपासणी दर पहा","जाँच की दरें देखें"],
+fees:["Consultation fees","सल्ला शुल्क","परामर्श शुल्क"],
+tests:["Test rates","तपासणी दर","जाँच की दरें"],
+tick:["Tick tests to estimate your total.","एकूण अंदाजासाठी तपासण्या निवडा.","कुल अनुमान के लिए जाँच चुनें."],
+q:["Search a test","तपासणी शोधा","जाँच खोजें"],
+none:["No test found. Try another name.","तपासणी सापडली नाही. दुसरे नाव वापरून पहा.","कोई जाँच नहीं मिली. दूसरा नाम आज़माएँ."],
+tot:["Estimated total","अंदाजे एकूण","अनुमानित कुल"],
+docs:["Our doctors","आमचे डॉक्टर","हमारे डॉक्टर"],
+visit:["Visit us","आम्हाला भेट द्या","हमसे मिलें"],
+addr:["Your address and timings go here.","तुमचा पत्ता आणि वेळ येथे येईल.","आपका पता और समय यहाँ आएगा."],
+book:["Book appointment","अपॉइंटमेंट बुक करा","अपॉइंटमेंट बुक करें"],
+serv:["Services","सेवा","सेवाएँ"],
+name:["Your name","तुमचे नाव","आपका नाम"],
+phone:["10-digit mobile number","१० अंकी मोबाईल नंबर","10 अंकों का मोबाइल नंबर"],
+with:["Appointment for","अपॉइंटमेंट कशासाठी","अपॉइंटमेंट किसलिए"],
+date:["Date","तारीख","तारीख"],time:["Time","वेळ","समय"],
+home:["Home sample collection","घरून नमुना संकलन","घर से सैंपल कलेक्शन"],
+send:["Send request on WhatsApp","WhatsApp वर विनंती पाठवा","WhatsApp पर अनुरोध भेजें"],
+demo:["In this demo, requests go to Varai Technologies. The clinic confirms the slot.","या डेमोमध्ये विनंती Varai Technologies कडे जाते. वेळ क्लिनिक निश्चित करते.","इस डेमो में अनुरोध Varai Technologies को जाता है. समय क्लिनिक तय करता है."],
+rights:["Your rights as a patient","रुग्ण म्हणून तुमचे हक्क","मरीज़ के रूप में आपके अधिकार"],
+faq:["Common questions","नेहमीचे प्रश्न","आम सवाल"],
+hours:["Monday to Saturday, 9 am–1 pm and 5–9 pm","सोमवार ते शनिवार, सकाळी ९–१ आणि संध्याकाळी ५–९","सोमवार से शनिवार, सुबह 9–1 और शाम 5–9"],
+map:["Get directions","मार्ग पहा","रास्ता देखें"],
+note:["Demo only. Clinic, doctors and prices are samples.","फक्त डेमो. क्लिनिक, डॉक्टर आणि दर नमुना आहेत.","केवल डेमो. क्लिनिक, डॉक्टर और दरें नमूना हैं."]};
+const fees=[[["General physician","सामान्य डॉक्टर","सामान्य चिकित्सक"],500],[["Paediatrician","बालरोगतज्ज्ञ","बाल रोग विशेषज्ञ"],700],[["Follow-up visit","पुन्हा तपासणी","दोबारा परामर्श"],300]];
+const tests=[[["Complete blood count (CBC)","संपूर्ण रक्त तपासणी (CBC)","संपूर्ण रक्त जाँच (CBC)"],350],[["Fasting blood sugar","उपाशीपोटी रक्तशर्करा","खाली पेट ब्लड शुगर"],100],[["HbA1c","HbA1c","HbA1c"],450],[["Lipid profile","लिपिड प्रोफाइल","लिपिड प्रोफ़ाइल"],600],[["Thyroid profile","थायरॉईड तपासणी","थायरॉइड जाँच"],550],[["Urine routine","लघवी तपासणी","पेशाब की जाँच"],150],[["ECG","ईसीजी","ईसीजी"],300],[["Chest X-ray","छातीचा एक्स-रे","छाती का एक्स-रे"],400]];
+const lists={
+sl:[["General medicine","सामान्य वैद्यक","सामान्य चिकित्सा"],["Child care and vaccination","बालआरोग्य आणि लसीकरण","बाल स्वास्थ्य और टीकाकरण"],["Pathology tests","पॅथॉलॉजी तपासण्या","पैथोलॉजी जाँच"],["ECG and X-ray","ईसीजी आणि एक्स-रे","ईसीजी और एक्स-रे"],["Home sample collection","घरून नमुना संकलन","घर से सैंपल कलेक्शन"]],
+rl:[["An itemised bill","तपशीलवार बिल","मदवार बिल"],["No charge above the displayed rate","प्रदर्शित दरापेक्षा जास्त शुल्क नाही","प्रदर्शित दर से अधिक शुल्क नहीं"],["Emergency care without an advance deposit","आगाऊ रकमेशिवाय आपत्कालीन उपचार","अग्रिम राशि के बिना आपातकालीन इलाज"]]};
+const faq=[[["Do I need to fast before a test?","तपासणीपूर्वी उपाशी राहावे लागते का?","क्या जाँच से पहले खाली पेट रहना होता है?"],["Some tests need it. Confirm when you book.","काही तपासण्यांसाठी लागते. बुकिंग करताना विचारा.","कुछ जाँचों में ज़रूरी है. बुकिंग के समय पूछें."]],[["When will I get my report?","अहवाल कधी मिळेल?","रिपोर्ट कब मिलेगी?"],["It depends on the test. The clinic will tell you.","तपासणीवर अवलंबून आहे. क्लिनिक कळवेल.","यह जाँच पर निर्भर है. क्लिनिक बताएगा."]]];
+const $=s=>document.querySelector(s),picked=new Set;let L=0;
+function list(){
+const q=$("#q").value.trim().toLowerCase();
+const hit=tests.map((t,i)=>[t,i]).filter(([t])=>t[0].join(" ").toLowerCase().includes(q));
+$("#tests").innerHTML=hit.map(([t,i])=>`<label class="row"><input type="checkbox" value="${i}" ${picked.has(i)?"checked":""}><span>${t[0][L]}</span><b>₹${t[1]}</b></label>`).join("");
+$("#none").hidden=hit.length>0;
+}
+function lang(n){
+L=n;document.documentElement.lang=["en","mr","hi"][n];
+document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[e.dataset.t][n]);
+document.querySelectorAll("[data-l]").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.l===n));
+$("#q").placeholder=$("#q").ariaLabel=T.q[n];
+$("#fees").innerHTML=fees.map(f=>`<div class="row"><span>${f[0][n]}</span><b>₹${f[1]}</b></div>`).join("");
+for(const k in lists)$("#"+k).innerHTML=lists[k].map(x=>`<li>${x[n]}</li>`).join("");
+$("#ql").innerHTML=faq.map(f=>`<details><summary>${f[0][n]}</summary><p>${f[1][n]}</p></details>`).join("");
+const sel=$("#w").selectedIndex;
+$("#w").innerHTML=[...fees.map(f=>f[0][n]),["Lab tests","लॅब तपासण्या","लैब जाँच"][n]].map(x=>`<option>${x}</option>`).join("");
+$("#w").selectedIndex=Math.max(sel,0);
+list();
+}
+document.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>lang(+b.dataset.l));
+$("#q").oninput=list;
+$("#tests").onchange=e=>{const i=+e.target.value;e.target.checked?picked.add(i):picked.delete(i);$("#sum").textContent="₹"+[...picked].reduce((a,i)=>a+tests[i][1],0)};
+const now=new Date();now.setMinutes(now.getMinutes()-now.getTimezoneOffset());$("[name=d]").min=now.toISOString().slice(0,10);
+$("#f").onsubmit=e=>{e.preventDefault();const d=new FormData(e.target);
+const m=["Appointment request (demo)","Name: "+d.get("n"),"Mobile: "+d.get("p"),"For: "+d.get("w"),"Date: "+d.get("d"),"Time: "+d.get("t"),"Home collection: "+(d.get("h")?"Yes":"No"),"Tests: "+([...picked].map(i=>tests[i][0][0]).join(", ")||"None")].join("\n");
+window.open("https://wa.me/918291945264?text="+encodeURIComponent(m),"_blank")};
+lang(0);
+</script>
+</body>
+</html>
